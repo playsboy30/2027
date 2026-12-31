@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Stay with me in 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0a0e2a;--plum:#2a1447;--wine:#6e1f3d;--gold:#f2c879;--paper:#f1e2c4;--ink:#3a2418}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--night);color:#fbeed6;font-family:'Cormorant Garamond',Amiri,serif;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:56px 16px 20px;text-align:center;opacity:0;visibility:hidden;transform:scale(1.12);transition:opacity 1.6s,transform 2s,visibility 1.6s}
+.scene.on{opacity:1;visibility:visible;transform:none}
+#s1{background:radial-gradient(ellipse at 50% 25%,var(--plum),var(--night) 70%)}
+#s2,#s3{background:radial-gradient(ellipse at 50% 110%,#7a2a55,transparent 55%),radial-gradient(ellipse at 50% 0,#1c2b6b,#120b30 75%);transition:opacity 1.6s,transform 2s,visibility 1.6s,filter 2s}
+#s4,#s6{background:radial-gradient(circle at 50% 42%,#4a1638,var(--night) 72%)}
+#s5{background:radial-gradient(circle at 50% 50%,#5a3320,#160b22 75%)}
+h1,h2{font-style:italic;font-weight:500;text-shadow:0 0 24px #f2c87988;line-height:1.2}
+h1{font-size:clamp(2rem,9vw,3.6rem)}h2{font-size:clamp(1.6rem,7vw,2.6rem)}
+.hint{font-size:1.15rem;color:#e9cfa8;min-height:2.6em;max-width:28ch}
+.btn{border:1px solid var(--gold);border-radius:40px;padding:12px 26px;font-size:1.15rem;min-height:48px;background:#6e1f3d88}
+.btn:disabled{opacity:.3}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+#snd{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:30;width:44px;height:44px;font-size:1.3rem}
+#tree{width:min(92vw,54vh);height:min(115vw,68vh);overflow:visible}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+#star{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:glow 2.5s ease-in-out infinite;transition:transform 2s}
+@keyframes glow{50%{filter:drop-shadow(0 0 22px #ffe3a0)}}
+#star.open{animation:none;filter:drop-shadow(0 0 30px #fff);transform:scale(2.6) rotate(144deg)}
+#portal{position:fixed;left:50%;top:20%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 35%,#ffdf9a 55%,#b46ad0 70%,transparent 72%);transform:scale(0);z-index:10;pointer-events:none;opacity:0}
+#portal.go{animation:portal 4.6s ease-in forwards}
+@keyframes portal{10%{opacity:1;transform:scale(1)}45%{transform:scale(5) rotate(180deg);opacity:1}72%,80%{transform:scale(70) rotate(360deg);opacity:1}100%{transform:scale(70);opacity:0}}
+.glade{position:absolute;bottom:0;left:0;right:0;height:22vh;pointer-events:none}
+.glade i{position:absolute;bottom:var(--b);left:var(--l);width:14px;height:14px;border-radius:50%;background:#fff3c4;box-shadow:0 0 18px 8px var(--c);animation:tw 3s infinite}
+.glade i:after{content:"";position:absolute;left:6px;top:13px;width:2px;height:var(--b);background:#4f7a68}
+#arena{position:relative;width:100%;max-width:430px;height:44vh}
+#roses{display:flex;gap:14px}#roses div{width:74px;height:74px;filter:grayscale(1) brightness(.5);transition:filter 1.5s,transform 1s}
+#roses div.done{filter:drop-shadow(0 0 14px #ff8fb0);transform:scale(1.18)}
+.orb{position:absolute;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle,#fff 8%,var(--gold) 22%,transparent 60%);transition:left 1.4s,top 1.4s,opacity .6s,transform .6s}
+.orb span{position:relative;font-size:1rem;color:#2a1447;font-weight:700}
+#bud{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none}
+#bud svg{pointer-events:none}
+.bright #s3,#s3.bright{filter:brightness(1.6) saturate(1.3)}
+.rose{width:100%;height:100%;overflow:visible}
+.rose path{transform-origin:0 0;transform:scale(.25) rotate(var(--a));opacity:0;transition:transform 1.6s cubic-bezier(.3,1.3,.5,1),opacity 1s;transition-delay:var(--d)}
+.rose.bloom path{transform:scale(var(--s)) rotate(var(--a));opacity:1}
+#bigwrap{width:min(78vw,44vh);aspect-ratio:1;animation:float 6s ease-in-out infinite;transition:filter 4s,transform 3s}
+#bigwrap .rose{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{translate:10px -16px}}
+#petal{position:fixed;width:74px;height:74px;z-index:8;opacity:0;pointer-events:none}
+#petal svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #ff8fb0)}
+#petal.ready{pointer-events:auto;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{filter:drop-shadow(0 0 20px var(--gold));scale:1.15}}
+#book{position:relative;width:min(94vw,460px);height:calc(100dvh - 170px);perspective:1600px;transition:transform 1.8s,opacity 1.8s;transform-origin:right center}
+#book.shut{transform:perspective(1200px) rotateY(75deg) scale(.6);opacity:0}
+.sheet,#cover{position:absolute;inset:0;border-radius:14px 4px 4px 14px}
+.sheet{background:radial-gradient(circle at 30% 20%,#fbf1da,var(--paper) 55%,#d9bf90);color:var(--ink);box-shadow:0 14px 40px #0009,inset -18px 0 24px -16px #5a331888;padding:26px 22px 34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:right center}
+.sheet:before{content:"";position:absolute;inset:9px;border:3px double #9a6b3a99;border-radius:6px;pointer-events:none}
+.sheet:after{content:"✦  ❀  ✦";position:absolute;bottom:14px;left:0;right:0;color:#8c3b4f;font-size:.8rem;text-align:center}
+.body{height:100%;overflow:hidden;font-family:Amiri,serif;font-size:clamp(16px,4.6vw,19px);line-height:1.85}
+.body p{white-space:pre-wrap;min-height:1.85em;text-align:start}
+#cover{background:linear-gradient(135deg,var(--wine),#3b0d22);border:4px double var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-style:italic;color:var(--gold);transform-origin:right center;transition:transform 2s,visibility 2s;z-index:3;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#book.open #cover{transform:rotateY(150deg);visibility:hidden}
+.nav{display:flex;align-items:center;gap:10px}
+#card{width:min(92vw,400px);padding:22px;border:1px solid #f2c87988;border-radius:26px;background:#1a0f34cc;box-shadow:0 0 50px #f2c87933;z-index:2}
+#play{width:76px;height:76px;border-radius:50%;background:var(--gold);color:var(--plum);font-size:1.8rem;margin:14px}
+#seek{width:100%;height:36px;accent-color:var(--gold)}
+.times{display:flex;justify-content:space-between}
+#glowrose{position:absolute;width:110vw;max-width:600px;aspect-ratio:1;opacity:.16;transition:opacity 3s}
+.ended #glowrose{opacity:.55;animation:glow 3s infinite}
+#final{opacity:0;transition:opacity 3s;z-index:2;font-size:1.3rem;max-width:30ch}.ended #final{opacity:1}
+@media(prefers-reduced-motion:reduce){#bigwrap,#bigwrap .rose{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<button id="snd" aria-label="Toggle sound effects">🔔</button>
+
+<section class="scene on" id="s1">
+  <svg id="tree" viewBox="0 0 300 390"></svg>
+  <h1>Stay with me in 2027</h1>
+  <p class="hint">Touch the star</p>
+</section>
+<div id="portal"></div>
+<section class="scene" id="s2"><h2>Welcome to our little universe.</h2><p class="hint">Three roses are sleeping here, waiting for you.</p><div class="glade"></div></section>
+<section class="scene" id="s3">
+  <div id="roses"><div></div><div></div><div></div></div>
+  <h2 id="count">0/3</h2>
+  <p class="hint" id="task"></p>
+  <div id="arena"></div>
+  <div class="glade"></div>
+</section>
+<section class="scene" id="s4"><div id="bigwrap"></div><p class="hint" id="rosehint"></p></section>
+<button id="petal" aria-label="Open the fallen petal"><svg viewBox="-50 -50 100 100"><path d="M0 40C-48 14-36-38 0-24C36-38 48 14 0 40Z" fill="#c9335f"/><path d="M0 34Q-8 4 0-20" stroke="#ffb3c6" fill="none"/></svg></button>
+<section class="scene" id="s5">
+  <div id="book"><div id="cover">For Mariam</div></div>
+  <div class="nav" dir="rtl"><button class="btn" id="prev">السابق</button><span id="num" dir="ltr"></span><button class="btn" id="next">التالي</button></div>
+</section>
+<section class="scene" id="s6">
+  <div id="glowrose"></div>
+  <h2>One last thing, my love...</h2>
+  <div id="card">
+    <h2>A little piece of me, just for you.</h2>
+    <p class="hint">Your Bebo has something to tell you.</p>
+    <button id="play" aria-label="Play voice message">▶</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Progress">
+    <div class="times"><span id="cur">0:00</span><span id="dur">--:--</span></div>
+    <p id="err" role="status"></p>
+  </div>
+  <div id="final"><p>Thank you for being part of my world. Here's to another year with you.</p><p><b>Stay with me, Mariam. 2027 is ours to discover.</b></p></div>
+  <!-- Replace the recording here -->
+  <audio id="voice" preload="metadata" src="assets/bebo-voice.mp3"></audio>
+</section>
+
+<!-- THE LETTER: edit between these tags. Pages are split automatically. -->
+<script type="text/plain" id="letter">01.01.2027
+
+𓂃 ࣪˖ ִֶָ𐀔
+
+HAPPY NEW YEAR MY MIMIIIII 💗💗💗
+
+كل سنة وانتي طيبة يا مريومتي وكل سنة وانتي حبيبتي وأجمل حاجة حصلتلي. كل سنة وانتِ بخير وبألف صحة وسعادة وراحة بال، وكل سنة وانتِ محاطة بكل الحب والحنية اللي تستحقيهم. مش عارف أبدأ منين أصلًا ولا أقولك إيه ولا إزاي أقدر أختصر كل اللي جوايا في رسالة بس أعتقد إنك عارفة كويس إني مستحيل أفوت مناسبة زي دي من غير ما أكتبلك كلام كثير وأقعد أرغي وأرغي لحد ما تزهقي مني 😭😭. بس معلش استحملي جوزك المستقبلي شوية. أول حاجة عايز أقولها لك إني مبسوط إنك موجودة اوي معايا السنة دي وممتن جدًا إنك لسه جزء من حياتي وإننا قدرنا نوصل لنهاية سنة تانية وإحنا لسه نعرف بعض ولسه عندنا كلام نقوله لبعض ولسه في حاجات كثير نفسنا نعملها ونعيشها سوا. يمكن السنة دي مكنتش سهلة علينا، ويمكن حصلت حاجات كثير، ويمكن في أوقات كتير مكانش كل شيء بينا زي ما كنا نتمنى، بس وسط كل ده أنا لسه شايف قد إيه وجودك مهم عندي وقد إيه أنا بحبك وقد إيه في حاجات كثير في حياتي بقت مرتبطة بيكي وبوجودك فيها. عارفة يا ميمي؟ ساعات بقعد أفكر في قد إيه إحنا عدينا بحاجات كثيرة من أول ما عرفنا بعض، وقد إيه اتغيرنا من وقتها، وقد إيه كل واحد فينا بقى شخص مختلف عن النسخة اللي كان عليها أول مرة اتكلمنا. ومع ذلك لسه في حاجات معينة مبتتغيرش، زي إني لسه بحب أسمعك وإنتِ بتحكيلي عن يومك، ولسه بفرح لما ألاقي منك رسالة، ولسه ممكن كلمة صغيرة منك تخليني أبتسم من غير ما أحس، ولسه بحب هزارنا وكلامنا العشوائي والحاجات اللي ممكن تكون بالنسبالك عادية جدًا لكن بالنسبالي بتفضل في دماغي وأفتكرها بعدين وأبتسم لوحدي 😭. أنا مش عارف إزاي كل مرة بتكلم معاكي فيها بلاقي عندي كلام جديد أقوله، مع إننا اتكلمنا في مواضيع كثير جدًا وعرفت عنك حاجات كثيرة، بس لسه بحس إن في حاجات كتير نفسي أعرفها عنك ولسه عندي فضول أسمع منك وأعرف بتفكري في إيه وإيه اللي شاغل بالك وإيه اللي بيفرحك وإيه اللي بيضايقك. حتى أبسط تفاصيل يومك بالنسبالي مهمة، ومش لازم يكون عندك موضوع عظيم تحكيهولي عشان أحب أسمعك، ممكن تحكيلي عن أي حاجة حصلتلك أو عن حاجة شفتيها أو موقف ضحكك أو حتى تقعدي ترغي من غير أي هدف وأنا هبقى مبسوط إني بسمعك أصلًا. أنا بحب وجودك في يومي بكل أشكاله، ومش محتاج منك تكوني مسلية أو مبسوطة أو عندك طاقة طول الوقت عشان أحب أقعد معاكي. وبمناسبة السنة الجديدة، عايزك تعرفي إن في حاجات كثير نفسي تتحققلك قبل ما تكون ليا أنا. نفسي أشوفك مبسوطة بجد، مش مجرد إنك بتقولي الحمدلله وخلاص، لا، نفسي أشوفك مرتاحة من جواكي، تصحي الصبح وإنتِ مش شايلة هم مليون حاجة، وتنامي بالليل وإنتِ مش بتفكري في كل حاجة حصلتلك طول اليوم. نفسي السنة دي تكون أحن عليكي من كل السنين اللي فاتت، ونفسي كل حاجة تعبتي عشانها تبتدي تديكي نتيجة، وكل حاجة استنيتيها تحصل، وكل دعوة دعيتيها في وقت كنتِ فيه محتاجة أمل تتحققلك بطريقة أحلى حتى من اللي تخيلتيها. عارف إن عندك حاجات كثير بتشغلك وإن مش كل حاجة في حياتك سهلة، وعارف إن ساعات بتبقي مضغوطة من الجامعة والمسؤوليات والبيت والحاجات اللي بتتراكم عليكي، وساعات بتحسي إنك مطالبة تعملي حاجات أكثر من طاقتك وإن مفيش وقت كفاية لنفسك أصلًا. بس عايزك تفتكري إنك مش مطالبة تثبتي لأي حد إنك قوية طول الوقت، ومش لازم تكوني قادرة على كل حاجة في نفس اللحظة، ومش لازم كل يوم يكون يوم إنتاجية وإنجازات عشان تحسي إنك عملتي حاجة كويسة. إنتِ بشر يا مريم، ومن حقك تتعبي ومن حقك ترتاحي ومن حقك يكون عندك أيام مش عايزة تعملي فيها أي حاجة غير إنك تنامي وتفصلي عن الدنيا شوية. وأرجوكي متكونيش قاسية على نفسك. أنا عارف إنك ساعات بتزعلي من نفسك على حاجات صغيرة، وإنك ممكن تفضلي تفكري في موقف حصل أو كلمة قولتيها أو حاجة كان المفروض تعمليها بطريقة مختلفة، بس صدقيني مش كل حاجة تستحق إنك تفضلي تعاقبي نفسك عليها. إنتِ بتتعلمي وبتكبري وبتحاولي، وده كفاية إنك تدي نفسك فرصة. مش لازم تبقي مثالية عشان تكوني شخص كويس، ومش لازم كل اختياراتك تكون صح عشان تستحقي تكوني فخورة بنفسك. أنا نفسي أشوفك بتحبي نفسك بنفس الطريقة اللي بتحبي بيها الناس اللي حواليكي، وبتعاملي نفسك بنفس الحنية اللي بتقدميها لغيرك. وعايزك تعرفي إن مهما حصل في حياتك، مش لازم تحسي إنك لوحدك أو إنك لازم تخبي كل حاجة جواكي. لو يومك كان سيئ احكيلي، لو متضايقة ومش عارفة السبب احكيلي، لو عايزة تعيطي عيطي، ولو مش عايزة تتكلمي خالص عادي برضو. مش لازم يكون عندك تفسير لكل شعور بتحسي بيه، ومش لازم تعرفي ترتبي كلامك عشان أسمعك. أنا مش موجود بس عشان أشاركك الأيام الحلوة، أنا عايز أكون موجود في الأيام العادية والمتعبة كمان. عايزك تحسي إن عندك حد تقدري ترجعي له من غير ما تفكري كثير في هتقولي إيه او هتتصرفي إزاي. وبالمناسبة، أنا عايز أعتذرلك عن أي لحظة خلال السنة دي كنت فيها سبب في زعلك أو تعبك، عن أي كلمة طلعت مني بطريقة وحشة، عن أي مرة حسستك فيها إن مشاعرك مش مفهومة أو إنك مش مسموعة، وعن أي موقف كان ممكن أتعامل معاه بنضج وهدوء أكثر. أنا عارف إن الحب مش مجرد كلام حلو بنقوله لبعض، وإنه كمان أفعال وطريقة تعامل واحترام واهتمام، وعارف إن في حاجات محتاجة تتغير وإن مجرد إني أقولك إني بحبك مش معناه إن كل حاجة هتبقى تمام تلقائيًا. وأنا مش عايز أدخل سنة جديدة بنفس الأخطاء ونفس الحاجات اللي ممكن تجرحنا أو تبعدنا عن بعض.
+
+بس في نفس الوقت عايزك تعرفي إن المشاكل اللي بينا عمرها ما خلتني أنسى كل الحاجات الحلوة اللي فيكي أو كل اللحظات اللي كنت فيها أسعد إنسان لمجرد إننا بنتكلم. مش عايزنا نبقى شخصين كل ما تحصل بينهم مشكلة ينسوا كل حاجة حلوة عاشوها مع بعض. بالعكس، نفسي نتعلم من كل حاجة ونفهم بعض أكثر، ونعرف إن مش كل خلاف معناه إن حد فينا مبقاش بيحب التاني أو إن العلاقة كلها بقت سيئة. إحنا ممكن نختلف وممكن نزعل وممكن نفهم بعض غلط، بس يفضل عندنا استعداد نسمع بعض ونحاول نصلح بدل ما نسيب كل حاجة تتراكم جوانا. أنا مش مستني منك تكوني شخص مثالي، ومش عايزك تحسي إنك لازم تتعاملي معايا بطريقة معينة طول الوقت عشان أفضل أحبك. أنا عايزك تكوني مريم، بكل تفاصيلك، بكل حالاتك، بكل مزاجك المتقلب، بكل هزارك ورخامتك وعنادك وحتى الأوقات اللي بتبقي فيها مستفزة. أنا بحب إنك تكوني على طبيعتك معايا، وبحب إننا نقدر نضحك ونهزر ونتكلم عن أي حاجة، وبحب إننا نكون عارفين إن مش لازم كل محادثة بينا تكون مثالية عشان تكون جميلة. وبجد يا ميمي، أتمنى إن السنة دي تكون بداية لحاجات كثيرة حلوة بينا. نفسي نتكلم أكثر ونضحك أكثر ونعمل ذكريات أكثر، ونلاقي وقت لبعض وسط كل الحاجات اللي بتشغلنا. نفسي نرجع نحكي لبعض عن تفاصيل أيامنا من غير ما نحس إن الكلام بقى صعب أو إن في مسافة بينا. نفسي أسمع صوتك أكثر وأسمع ضحكتك أكثر، وأشوفك بتتحمسي وإنتِ بتحكيلي عن حاجة بتحبيها، وأفضل أرخم عليكي وأستفزك😭. نفسي نعيش حاجات عادية جدًا بس تبقى مميزة عشان إحنا اللي بنعيشها سوا. ونفسي كمان ندي بعض مساحة نكبر ونتغير ونحقق أحلامنا. أنا مش عايز علاقتنا تكون حاجة تعطل أي واحد فينا عن مستقبله أو عن الحاجات اللي نفسه يحققها، بالعكس، عايزنا نكون من الناس اللي بتشجع بعض وبتفرح لبعض بجد. عايز أشوفك بتنجحي وتوصلي للحاجات اللي نفسك فيها وأكون أول واحد يقولك شاطرة وفخور بيكي، حتى لو الطريق أخد وقت أطول مما كنتِ متوقعة. وعايزك تشوفيني وأنا بحاول أحقق اللي نفسي فيه وتكوني فخورة بيا برضو. عايزنا بعد كام سنة نبص لورا ونفتكر الأيام دي ونضحك على كمية التوتر والتفكير اللي كنا عايشين فيها، ونكون وقتها حققنا على الأقل جزء كبير من أحلامنا. وبالمناسبة، أنا لسه عندي نفس الحلم القديم، إن في يوم من الأيام نكون قاعدين جنب بعض فعلًا بدل ما كل واحد فينا يبقى مستني التاني يفضى عشان نعرف نتكلم. نفسي يبقى عندنا أيام عادية نقضيها سوا، نخرج ونتمشى ونتصور ونروح أماكن جديدة وأقضي وقتي معاكي. ونفسي في يوم أقدر أقولك كل الكلام ده وأنا قاعد جنبك فعلًا وأشوف تعبير وشك وإنتِ بتسمعيه بدل ما أفضل مستني ردك على الفون. نفسي أقدر اخدك في حضني وأطمنك إن كل حاجة هتبقى كويسة وأكون موجود جنبك في اللحظات اللي محتاجة فيها حد من غير ما المسافة تكون عائق. ويمكن الكلام ده كله لسه مجرد أحلام دلوقتي، بس أنا بحب إن عندنا حاجات نحلم بيها ونستناها ونسعى عشانها. أنا مش عايز السنة الجديدة تكون مجرد سنة بنعدي أيامها وخلاص. عايزها تكون سنة نعرف فيها نفسنا أكثر، ونتعلم نحب بعض بطريقة أحسن، ونفهم بعض من غير ما نحتاج نشرح كل حاجة ألف مرة. عايزنا نتعلم إن الاعتذار مش ضعف، وإن الاعتراف بالغلط مش إهانة، وإن إننا نسمع بعض مش معناه إن حد فينا خسر النقاش. عايزنا نكون أحن على بعض، وصبورين اكثر ومهتمين بالتفاصيل كلها بتاعت بعض وأهم حاجة متخليش أي حاجة حصلت قبل كده تخليكي تشكي في إنك تستحقي الحب والاهتمام ومتخليش الأيام الصعبة تقنعك إنك مش كفاية او إن وجودك مش فارق. انتِ شخص يستحق يتعامل معاه بحنية واحترام، ويستحق إن حد يسمعه ويهتم بتفاصيله ويفرح لفرحه ويقف جنبه وقت تعبه. وأنا أتمنى أكون الشخص اللي يقدر يقدم لك كل ده، مش بالكلام بس، لكن بأفعاله وبطريقة تعامله معاكي كل يوم. أنا يمكن مش بعرف أعبر عن كل حاجة جوايا بالطريقة الصح في كل مرة، وساعات ببقى عندي كلام كثير جدًا ومش عارف أبدأ منين، وساعات بقول كلمة صغيرة مع إن جوايا كلام يكفي صفحات، بس صدقيني أنا عمري ما اعتبرت وجودك حاجة عادية. حتى بعد كل الوقت اللي عرفنا فيه بعض، لسه عندي نفس الرغبة إني أعرف أخبارك وأسمع صوتك وأشاركك تفاصيل يومي. ولسه لما يحصل موقف حلو بلاقي نفسي بفكر إني عايز أحكيلك عنه، ولما يحصل موقف يضايقني ببقى نفسي ألاقيكي وأحكيلك. ودي من الحاجات اللي خلتني أفهم قد إيه إنتِ بقيتي جزء من تفاصيل حياتي. وأنا ممتن لكل حاجة حلوة عملتيها عشاني، لكل مرة سمعتي فيها كلامي، لكل مرة حاولتي تفهميني، لكل مرة طمنتي عليا، ولكل مرة اخترتي إنك تتكلمي معايا حتى وإنتِ تعبانة أو مشغولة. يمكن مش بقولك شكرًا على كل حاجة بالشكل الكافي، بس أنا فعلًا مقدر وجودك ومقدر كل مجهود بتعمليه، حتى الحاجات اللي ممكن تكوني مش واخدة بالك إنها بتفرق معايا. ومش عايزك أبدًا تحسي إن أي حاجة حلوة بتعمليها بتعدي من غير ما ألاحظها. وأتمنى كمان إنك متنسيش تفرحي بنفسك السنة دي. احتفلي بأي إنجاز حتى لو كان صغير، واتبسطي بالحاجات البسيطة، واعملي الحاجات اللي بتحبيها، وخلي عندك وقت لنفسك بعيد عن كل المسؤوليات. نفسي أشوفك بتضحكي من قلبك بجد، ونفسي يبقى عندك صور وذكريات كثيرة ترجعي لها وتفتكري قد إيه السنة كانت حلوة. ونفسي كل مرة تبصي لنفسك في المراية تشوفي شخص يستحق كل حاجة جميلة في الدنيا، لأنك فعلًا تستحقي ده. وأنا كمان أتمنى إننا نكون سبب في إن السنة دي تبقى أحلى لبعض. مش عايزك تشيلي هم إنك لازم تخليني مبسوط طول الوقت، ولا أنا عايز أحط عليكي مسؤولية مشاعري، بس نفسي وجودنا في حياة بعض يبقى إضافة حلوة، حاجة بنرجعلها لما الدنيا تبقى متعبة، ومكان نقدر نكون فيه على طبيعتنا من غير خوف أو ضغط. نفسي لما تشوفي اسمي على شاشة موبايلك تبتسمي، ونفسي لما تسمعي صوتي تحسي إنك مرتاحة وبتكلمي حبيبك اللي عايز يشوفك بخير طول الوقت. أنا مش عارف السنة الجديدة مخبيالنا إيه، ولا عارف كل حاجة هتمشي إزاي، بس عارف إن في حاجات كثير لسه نفسي أعيشها معاكي. لسه نفسي نحقق أحلامنا، ولسه نفسي أشوفك في كل مرحلة جديدة من حياتك، ولسه نفسي أتعرف على نسخ جديدة منك مع مرور السنين. عايز أعرف مريم اللي هتكون بعد سنة وبعد خمس سنين، وأعرف إيه الحاجات اللي هتتغير فيها وإيه الحاجات اللي هتفضل زي ما هي. عايز أفضل أكتشف فيكي حاجات جديدة حتى بعد ما أكون فاكر إني عرفت كل حاجة. ويمكن دي من أكثر الحاجات اللي بحبها فيكي، إنك بالنسبالي مش مجرد شخص عرفته وحبيته وخلاص، انتِ شخص لسه عندي فضول تجاهه، ولسه نفسي أعرف عنه أكثر، ولسه عندي رغبة أشاركه حاجات كثير من الحياة. مش عايز علاقتنا تبقى مجرد ذكريات حلوة بنفتكرها، عايزنا نفضل نصنع ذكريات جديدة، ونكبر مع بعض، ونتعلم من بعض، ونكون موجودين في حياة بعض في كل المراحل اللي جاية. 
+
+وفي النهاية، عايز أقولك إني بحبك يا مريم. بحبك في الأيام اللي بتكوني فيها مبسوطة وفي الأيام اللي بتكوني فيها متضايقة، بحب كلامك وهزارك وطريقتك وتفاصيلك الصغيرة وبحب إنك إنتِ بالذات الشخص اللي قابلته وسط كل الناس وبحب الصدفة اللي جمعتنا وبحب إن عندي ذكريات معاكي مش ممكن أبدلها بأي حاجة تانية.
+
+أتمنى من كل قلبي إن 2027 تكون سنة تعويض ليكي عن كل حاجة وجعتك في السنين اللي فاتت وسنة تضحكي فيها أكثر ما تعيطي وتحققي فيها أكثر مما تتخيلي وتلاقي فيها راحة البال اللي تستحقيها وأتمنى إن كل مرة تحسي فيها إن الدنيا صعبة تلاقي حاجة صغيرة تفكرك إن لسه فيها حاجات جميلة تستاهل وإنك مهما اتأخرتي في الوصول لحاجة نفسك فيها فده مش معناه إنك مش هتوصليلها.
+
+ربنا يحققلك كل اللي بتتمنيه يا حبيبتي ويبعد عنك أي أذى أو حزن ويحفظلك أهلك والناس اللي بتحبيهم ويكتبلك الخير في كل خطوة ويعوضك عن كل لحظة تعبتي فيها. وأتمنى أكون موجود أشوف كل الحاجات الحلوة دي وهي بتحصل، وأكون من الناس اللي بتشاركك فرحتك وبتحتفل بيكي وبكل إنجاز بتحققيه.
+
+Happy New Year once again, my beautiful girl. I love you more than I could ever put into words, and I'm so incredibly grateful that out of all the people and all the possibilities in this world, I got to meet you.
+
+You are my Avaia,
+one of a kind, one in a lifetime,
+a little piece of heaven
+I somehow got to call mine.
+
+بحبك يا ميمي، وإن شاء الله دي تكون سنة حلوة علينا إحنا الاتنين، ونفضل نختار بعض ونحاول ونكبر ونحب بعض بطريقة أحسن كل يوم. ومهما كتبتلك مش هخلص كلام عنك أصلًا، فاستعدي لرسائل أكثر في المناسبات الجاية لأنك اتورطتي معايا خلاص هيهي 3>.
+
+Your Bebo, always.
+ᥫ᭡.ִֶָ𓂃</script>
+
+<script>
+const $=s=>document.querySelector(s), rnd=(a,b)=>a+Math.random()*(b-a), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=id=>document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));
+
+/* sound effects (synthesised, start only after a tap) */
+let ac, muted=false;
+function chime(notes,gap=.12,len=1.2,vol=.07){
+  if(muted||!$('#voice').paused)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch(e){}
+}
+$('#snd').onclick=()=>{muted=!muted;$('#snd').textContent=muted?'🔕':'🔔'};
+
+/* snow, fireflies, bursts */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,snow=true,bursts=[];
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:rnd(.6,2.4),p:rnd(0,7)}));
+function burst(x,y,c='#ffd98a',n=30){for(let i=0;i<n;i++){const a=rnd(0,7),v=rnd(1,5);bursts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c})}}
+(function draw(t){
+  cx.clearRect(0,0,W,H);
+  for(const d of dots){
+    d.y+=(snow?d.r*.0005:-.00025);d.y=(d.y+1)%1;
+    cx.globalAlpha=snow?.8:.35+.35*Math.sin(t/600+d.p);cx.fillStyle=snow?'#fff':'#ffdf9e';
+    cx.beginPath();cx.arc(d.x*W+Math.sin(t/1500+d.p)*14,d.y*H,d.r,0,7);cx.fill();
+  }
+  bursts=bursts.filter(b=>b.life>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy+=.04;b.life-=.015;cx.globalAlpha=Math.max(b.life,0);cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,2.5,0,7);cx.fill()}
+  requestAnimationFrame(draw);
+})(0);
+
+/* tree */
+(function(){
+  let h='<path d="M137 330h26v45h-26z" fill="#3b2418"/><ellipse cx="150" cy="376" rx="130" ry="12" fill="#cfd8ff" opacity=".18"/>';
+  for(let y=70;y<345;y+=5){const tier=((y-70)%55)/55,w=14+(y-70)*.34+tier*22;
+    for(let i=0;i<w/3.2;i++){const x=150+rnd(-w,w),dir=x<150?-1:1;h+=`<path d="M${x} ${y+rnd(-5,5)}q${dir*7} 2 ${dir*rnd(8,15)} ${rnd(6,13)}" stroke="hsl(${rnd(145,170)} 40% ${rnd(14,32)}%)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}}
+  for(let i=0;i<64;i++){const y=rnd(95,335),w=12+(y-70)*.36,x=150+rnd(-w,w),c=['#ffd36b','#ff7f9c','#9fd4ff','#fff1c9'][i%4];
+    h+=i%4?`<circle class="bulb" cx="${x}" cy="${y}" r="2.6" fill="${c}" style="animation-delay:-${rnd(0,3)}s;filter:drop-shadow(0 0 5px ${c})"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="#8c2b4c" stroke="#f2c879"/>`}
+  h+='<g id="star" role="button" tabindex="0" aria-label="Open the star"><circle cx="150" cy="54" r="38" fill="transparent"/><path d="M150 24l8 21 23 1-18 14 6 22-19-12-19 12 6-22-18-14 23-1z" fill="#ffe6a3"/></g>';
+  $('#tree').innerHTML=h;
+})();
+
+/* rose: layered petals */
+let uid=0;
+function rose(){
+  const g='g'+(uid++);let p='';
+  [[9,1,0],[7,.8,26],[6,.62,8],[5,.45,40],[4,.3,15],[3,.18,70]].forEach(([n,s,o],l)=>{for(let i=0;i<n;i++)p+=`<path d="M0 0C-44-8-52-46-26-60Q-10-70 0-60Q12-72 28-58C52-42 42-8 0 0Z" fill="url(#${g}${l%2})" stroke="#ff9db5" stroke-opacity=".35" style="--s:${s*1.35};--a:${o+i*360/n}deg;--d:${(l*9+i)*.05}s"/>`});
+  const grad=(id,a,b)=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="68"><stop offset=".1" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  return `<svg class="rose" viewBox="-100 -100 200 200"><defs>${grad(g+0,'#4d0a22','#d63d66')}${grad(g+1,'#3c0719','#b4264f')}</defs>${p}</svg>`;
+}
+const bloom=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelector('.rose').classList.add('bloom')));
+
+/* portal */
+document.querySelectorAll('.glade').forEach(g=>{for(let i=0;i<12;i++)g.innerHTML+=`<i style="--l:${i*8.5+rnd(0,4)}%;--b:${rnd(20,100)}px;--c:${['#ff8fb0','#b58cff','#f2c879'][i%3]};animation-delay:-${rnd(0,3)}s"></i>`});
+let opened=false;
+async function openStar(){
+  if(opened)return;opened=true;
+  const star=$('#star'),r=star.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+  star.classList.add('open');chime([392,523,659,784,1046,1318],.3,2.5);burst(x,y,'#fff1c0',60);
+  await wait(1500);
+  const p=$('#portal');p.style.left=x+'px';p.style.top=y+'px';p.classList.add('go');chime([110,165,220],.5,3,.12);
+  $('#s1').style.transformOrigin=`${x}px ${y}px`;$('#s1').style.transform='scale(4)';
+  await wait(3200);snow=false;show('s2');
+  await wait(5500);show('s3');game(0);
+}
+$('#star').onclick=openStar;
+$('#star').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openStar()};
+
+/* three roses game */
+const slots=[...document.querySelectorAll('#roses div')];slots.forEach(s=>s.innerHTML=rose());slots.forEach(bloom);
+const arena=$('#arena');
+function orb(x,y,label=''){const b=document.createElement('button');b.className='orb';b.style.left=x+'%';b.style.top=y+'%';b.innerHTML=`<span>${label}</span>`;arena.appendChild(b);return b}
+function game(n){
+  arena.innerHTML='';
+  if(n===0){ /* catch fireflies */
+    $('#task').textContent='Rose of memories: catch 5 fireflies.';let got=0;
+    const flies=[0,1,2,3,4].map(i=>orb(15+i*17,rnd(15,85)));
+    const move=setInterval(()=>flies.forEach(f=>{if(!f.disabled){f.style.left=rnd(10,90)+'%';f.style.top=rnd(10,90)+'%'}}),1500);
+    flies.forEach(f=>f.onclick=()=>{f.disabled=true;chime([700+got*110]);f.style.left='18%';f.style.top='-18%';f.style.opacity=0;if(++got===5){clearInterval(move);win(0)}});
+  }else if(n===1){ /* constellation */
+    $('#task').textContent='Rose of us: touch the stars from 1 to 7 to draw a heart.';
+    const pts=[[50,35],[72,15],[90,40],[50,88],[10,40],[28,15],[50,35]];let k=0;
+    arena.innerHTML='<svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0"><polyline fill="none" stroke="#ffd98a" stroke-width=".8"/></svg>';
+    const line=arena.querySelector('polyline');
+    pts.forEach(([x,y],i)=>{const s=orb(x,i===6?52:y,i+1);s.onclick=()=>{if(i!==k)return chime([200],0,.3);k++;s.style.transform='scale(1.4)';line.setAttribute('points',pts.slice(0,k).map((p,j)=>j===6?'50,35':p).join(' '));chime([520+i*90]);if(k===7)win(1)}});
+  }else{ /* hold to warm */
+    $('#task').textContent='Rose of tomorrow: hold the bud until it wakes.';
+    arena.innerHTML=`<button id="bud" aria-label="Hold to warm the rose">${rose()}</button>`;
+    const b=$('#bud'),paths=[...b.querySelectorAll('path')];let v=0,down=false,done=false;
+    paths.forEach(p=>{p.style.opacity=1;p.style.transition='none'});
+    const t=setInterval(()=>{v=Math.max(0,Math.min(100,v+(down?2.5:-1)));paths.forEach(p=>p.style.transform=`scale(calc(var(--s)*${.3+v/140})) rotate(var(--a))`);b.style.boxShadow=`0 0 ${v}px ${v/4}px #f2c87988`;if(v>=100&&!done){done=true;clearInterval(t);win(2)}},60);
+    b.onpointerdown=e=>{down=true;b.setPointerCapture(e.pointerId);chime([330,415])};
+    b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>down=false;
+    b.onkeydown=e=>{if(e.key===' '||e.key==='Enter')down=true};b.onkeyup=()=>down=false;
+    b.oncontextmenu=e=>e.preventDefault();
+  }
+}
+async function win(n){
+  const s=slots[n];s.classList.add('done');const r=s.getBoundingClientRect();
+  burst(r.x+37,r.y+37,'#ff9db5',45);chime([523,659,784,1046]);$('#count').textContent=`${n+1}/3`;
+  await wait(1800);
+  if(n<2)return game(n+1);
+  arena.innerHTML='';$('#task').textContent='All three are awake. Look what they are calling…';$('#s3').classList.add('bright');
+  chime([523,659,784,1046,1318,1568],.2,2);for(let i=0;i<6;i++){burst(rnd(0,W),rnd(0,H*.6),'#ffe2a0',35);await wait(400)}
+  await wait(1500);mainRose();
+}
+
+/* main rose and falling petal */
+const big=$('#bigwrap'),petal=$('#petal');let from;
+async function mainRose(){
+  big.innerHTML=rose();show('s4');await wait(1400);bloom(big);chime([262,330,392],.8,3);
+  await wait(6500);
+  const r=big.getBoundingClientRect();from={x:r.x+r.width/2-37,y:r.y+r.height*.7};
+  const to={x:innerWidth/2-37,y:innerHeight-150};
+  const frames=[0,.25,.5,.75,1].map((t,i)=>({opacity:1,transform:`translate(${from.x+(to.x-from.x)*t+[0,60,-60,35,0][i]}px,${from.y+(to.y-from.y)*t}px) rotate(${i*130}deg) rotateY(${[0,60,-40,50,0][i]}deg)`}));
+  petal.style.left=petal.style.top='0';petal.fall=frames;
+  await petal.animate(frames,{duration:5000,easing:'ease-in-out',fill:'forwards'}).finished;
+  petal.classList.add('ready');$('#rosehint').textContent='Some things are too beautiful to leave unopened… touch the petal.';
+}
+petal.onclick=async()=>{
+  petal.classList.remove('ready');const r=petal.getBoundingClientRect();burst(r.x+37,r.y+37,'#ffd98a',70);chime([784,988,1175,1568]);
+  await wait(900);petal.getAnimations().forEach(a=>a.cancel());show('s5');
+  await document.fonts.ready;paginate();render();
+  await wait(1800);$('#book').classList.add('open');chime([196,294,392],.3,2);
+};
+
+/* book */
+let pages=[],page=0,sheet,busy=false,closing=false;
+const book=$('#book');
+function newSheet(){const s=document.createElement('div');s.className='sheet';s.innerHTML='<div class="body"></div>';book.appendChild(s);return s}
+function paginate(){
+  const probe=newSheet(),body=probe.firstChild;body.style.visibility='hidden';
+  const full=()=>body.scrollHeight>body.clientHeight+1;
+  const addP=()=>{const p=document.createElement('p');p.dir='auto';body.appendChild(p);return p};
+  const save=()=>{if(body.textContent.trim())pages.push(body.innerHTML);body.innerHTML=''};
+  for(const line of $('#letter').textContent.split('\n')){
+    let p=addP();
+    if(full()){p.remove();save();p=addP()}
+    const rtl=/[\u0600-\u06FF]/.test(line);if(rtl)p.dir='rtl';
+    for(const word of line.split(/(?<= )/)){
+      const before=p.textContent;p.textContent=before+word;
+      if(full()){p.textContent=before;if(!before)p.remove();save();p=addP();if(rtl)p.dir='rtl';p.textContent=word}
+    }
+  }
+  save();probe.remove();
+}
+function render(){
+  if(sheet)sheet.remove();sheet=newSheet();sheet.firstChild.innerHTML=pages[page]+(page%4===0?'<p style="text-align:center">🌹</p>':'');
+  if(sheet.firstChild.scrollHeight>sheet.firstChild.clientHeight+1)sheet.firstChild.lastChild.remove();
+  $('#num').textContent=`${page+1} / ${pages.length}`;$('#prev').disabled=!page;
+  $('#next').textContent=page===pages.length-1?'اقفل الكتاب':'التالي';
+}
+function turn(d){
+  if(busy||closing||!book.classList.contains('open'))return;
+  if(d>0&&page===pages.length-1)return closeBook();
+  if(page+d<0)return;
+  busy=true;chime([1200,900,700],.04,.15,.025);
+  const old=sheet;sheet=null;page+=d;render();
+  const lift=[{transform:'rotateY(0)'},{transform:'rotateY(110deg)'}];
+  let a;
+  if(d>0){old.style.zIndex=2;a=old.animate(lift,{duration:900,easing:'ease-in-out',fill:'forwards'})}
+  else{sheet.style.zIndex=2;a=sheet.animate(lift.slice().reverse(),{duration:900,easing:'ease-in-out'})}
+  a.onfinish=()=>{old.remove();sheet.style.zIndex='';busy=false};
+}
+$('#next').onclick=()=>turn(1);$('#prev').onclick=()=>turn(-1);
+let sx=null,sy;book.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};
+book.onpointerup=e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-sy))turn(dx>0?1:-1);sx=null};
+book.style.touchAction='none';
+
+/* closing: petal returns, rose glows */
+async function closeBook(){
+  closing=true;book.classList.add('shut');chime([392,330,262],.3,2);
+  await wait(2000);show('s4');$('#rosehint').textContent='';await wait(1500);
+  await petal.animate(petal.fall.slice().reverse(),{duration:4500,easing:'ease-in-out',fill:'forwards'}).finished;
+  petal.getAnimations().forEach(a=>a.cancel());burst(from.x+37,from.y+37,'#ffd98a',60);chime([523,784,1046],.3,3);
+  big.style.transform='scale(.92)';await wait(1200);
+  big.style.filter='brightness(1.7) drop-shadow(0 0 45px #ffd98a)';
+  await wait(3500);$('#portal').classList.remove('go');$('#glowrose').innerHTML=rose();show('s6');bloom($('#glowrose'));
+}
+
+/* voice message */
+const au=$('#voice'),play=$('#play'),seek=$('#seek');
+const fmt=s=>isFinite(s)?`${s/60|0}:${String(s%60|0).padStart(2,'0')}`:'--:--';
+const fail=()=>{$('#err').textContent='The recording could not play. Check your connection and press play again.';play.textContent='▶'};
+const meta=()=>$('#dur').textContent=fmt(au.duration);au.onloadedmetadata=meta;if(au.readyState)meta();
+play.onclick=()=>{$('#err').textContent='';if(au.error)au.load();au.paused?au.play().catch(fail):au.pause()};
+au.onplay=()=>{play.textContent='❚❚';play.setAttribute('aria-label','Pause voice message')};
+au.onpause=()=>{play.textContent='▶';play.setAttribute('aria-label','Play voice message')};
+au.onwaiting=()=>$('#err').textContent='Loading…';au.onplaying=()=>$('#err').textContent='';
+au.onerror=fail;
+au.ontimeupdate=()=>{$('#cur').textContent=fmt(au.currentTime);if(au.duration)seek.value=au.currentTime/au.duration*1000};
+seek.oninput=()=>{if(au.duration)au.currentTime=seek.value/1000*au.duration};
+au.onended=()=>{$('#s6').classList.add('ended');burst(W/2,H/3,'#ff9db5',90)};
+$('#s6').style.overflowY='auto';$('#s6').style.justifyContent='safe center';
+</script>
+</body>
+</html>
